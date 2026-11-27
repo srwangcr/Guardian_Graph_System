@@ -269,6 +269,17 @@ GGS/
 - `prometheus_client` is used for the local demo and dashboard metrics.
 - SIEM forwarding is non-blocking by design, so a remote outage does not stop local detection.
 
+## Technology Readiness Roadmap (TRL 4 -> TRL 9)
+
+Current status: **TRL 4** (modular active-defense prototype with CLI/Streamlit dashboards, OAuth2 API, Cowrie bridge, z-score anomaly scoring, and privilege-separated containment validated in local test scenarios).
+
+- [x] **TRL 4 — Component validation in laboratory:** Rule-based risk engine, rolling z-score anomaly detector, decoy file monitoring, Cowrie JSON bridge, Prometheus telemetry, and queued privilege-separated containment agent.
+- [ ] **TRL 5 — Integrated validation in simulated network environment:** Deploy full Docker Compose topology against live attack traffic (automated brute-force, lateral movement, and file-tampering simulations) verifying end-to-end containment isolation.
+- [ ] **TRL 6 — Hardened prototype in staging Linux hosts:** Replace static API tokens with rotating OAuth2/JWT secrets, enforce seccomp/AppArmor profiles on the privileged containment agent, and verify non-blocking SIEM delivery (Elastic/Splunk) under high event rates.
+- [ ] **TRL 7 — Field pilot on production-like infrastructure:** Deploy GGS agents across segmented Linux servers/honeynets for 30+ days of continuous passive/active monitoring with zero false-positive service lockouts.
+- [ ] **TRL 8 — Production-qualified security system:** Complete security audit of IPC containment queues, packaged `.deb`/`.rpm` and systemd units, automated rollback of containment rules, and full test coverage.
+- [ ] **TRL 9 — Operational deployment:** Active deception and automated containment running continuously across production Linux fleets with verified threat detection and incident response metrics.
+
 ## License
 
 This project is licensed under the GNU General Public License v3.0 (GPLv3).
