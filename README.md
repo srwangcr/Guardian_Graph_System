@@ -143,8 +143,8 @@ flowchart TD
 ### Local
 
 ```bash
-git clone https://github.com/jurgen-dev/GGS.git
-cd GGS
+git clone https://github.com/srwangcr/Guardian_Graph_System.git
+cd Guardian_Graph_System
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
